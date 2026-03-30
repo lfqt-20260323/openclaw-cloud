@@ -1,0 +1,55 @@
+{
+  "name": "OpenClaw Cloud - Ollama AI Service",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {},
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "18"
+    }
+  },
+  
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.remote-explorer",
+        "ms-azuretools.vscode-docker",
+        "GitHub.copilot"
+      ],
+      "settings": {
+        "terminal.integrated.shell.linux": "/bin/bash"
+      }
+    }
+  },
+  
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "bash .devcontainer/startup.sh",
+  
+  "remoteUser": "root",
+  
+  "containerEnv": {
+    "OLLAMA_HOST": "0.0.0.0",
+    "OLLAMA_NUM_PARALLEL": "4",
+    "OLLAMA_KEEP_ALIVE": "10m"
+  },
+  
+  "forwardPorts": [11434],
+  "portsAttributes": {
+    "11434": {
+      "label": "Ollama API",
+      "onAutoForward": "notify"
+    }
+  },
+  
+  "mounts": [
+    "source=ollama-models,target=/root/.ollama/models,type=volume"
+  ],
+  
+  "runArgs": [
+    "--shm-size=2g",
+    "--memory=6g",
+    "--cpus=4"
+  ]
+}
